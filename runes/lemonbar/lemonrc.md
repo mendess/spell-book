@@ -101,6 +101,7 @@
 
 ## Bt
 - command: `~/.config/lemonbar/bt-devices`
+- pre_condition: `program-installed bluetoothctl`
 - underline: `blue`
 - interval: `10`
 - alignment: `right`
