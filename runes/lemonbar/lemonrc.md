@@ -46,6 +46,7 @@
 
 ## Gitlab notifications
 - command: `~/.config/lemonbar/gitlab_notifs.py`
+- pre_condition: `file-exists .config/gitlab/api-key`
 - interval: `150`
 - align: `left`
 - left-click: `$BROWSER 'https://gitlab.cfdata.org/dashboard/todos'`
