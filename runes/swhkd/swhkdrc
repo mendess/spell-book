@@ -186,9 +186,6 @@ super + shift + o
 control + {_, shift +} space
         dunstctl {close,close\-all}
 
-control + {_, shift +} period
-        dunstctl {context, action 0}
-
 control + grave
         dunstctl history-pop
 
