@@ -298,6 +298,9 @@ else
     ---@param w HL.Window
     ---@param reason integer
     hl.on('window.active', function(w, reason)
+        if w == nil then
+            return
+        end
         write(
             'window.active: '
                 .. (w.title or 'unknown')
