@@ -44,7 +44,10 @@ enum Wmgr {
     Delete {
         name: String,
     },
-    Sync,
+    Sync {
+        #[arg(short, long)]
+        yes: bool,
+    },
 }
 
 #[derive(Args, Debug)]
@@ -353,7 +356,7 @@ fn delete(name: String) -> anyhow::Result<()> {
     Ok(())
 }
 
-fn sync() -> anyhow::Result<()> {
+fn sync(yes: bool) -> anyhow::Result<()> {
     #[derive(serde::Deserialize, Debug)]
     struct Wall {
         path: String,
@@ -415,7 +418,7 @@ fn sync() -> anyhow::Result<()> {
         for p in &outdated {
             eprintln!(" - {}", p.file_name().to_str().unwrap());
         }
-        if yn_prompt("delete them", false)? {
+        if yes || yn_prompt("delete them", false)? {
             for p in outdated {
                 std::fs::remove_file(p.path())?;
             }
@@ -428,7 +431,7 @@ fn sync() -> anyhow::Result<()> {
 fn main() -> anyhow::Result<()> {
     eprintln!("welcome to wmgr!");
     match Wmgr::parse() {
-    	Wmgr::WallpaperDirectory => wall_dir().map(|d| println!("{}", d.display())),
+        Wmgr::WallpaperDirectory => wall_dir().map(|d| println!("{}", d.display())),
         Wmgr::Add {
             placement,
             name,
@@ -440,6 +443,6 @@ fn main() -> anyhow::Result<()> {
             wallpaper,
         } => replace(placement, name, wallpaper),
         Wmgr::Delete { name } => delete(name),
-        Wmgr::Sync => sync(),
+        Wmgr::Sync { yes } => sync(yes),
     }
 }
