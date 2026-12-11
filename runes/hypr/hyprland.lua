@@ -98,10 +98,10 @@ if hostname == '3QWP3T3' then
         local battery = f:read('*a') or ''
         battery = string.match(battery, '%d+%%')
         local discharging = string.find(battery, 'Discharging')
-        write('discharging ' .. battery .. ' ' .. discharging)
-        if discharging ~= nil then
+        if discharging == nil then
             return
         end
+        write('discharging ' .. battery .. ' ' .. discharging)
         if battery ~= nil then
             local bat = tonumber(battery:sub(1, #battery - 1))
             if bat <= 10 then
