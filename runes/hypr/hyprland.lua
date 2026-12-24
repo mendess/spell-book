@@ -146,6 +146,9 @@ hl.config({
         -- Please see https://wiki.hyprland.org/Configuring/Tearing/ before you turn this on
         allow_tearing = false,
     },
+    render = {
+        cm_auto_hdr = false,
+    },
 
     decoration = {
         -- See https://wiki.hyprland.org/Configuring/Variables/ for more
